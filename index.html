@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Run Sunflix</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: Arial, sans-serif;
+}
+
+/* GAME AREA */
+#game {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* BACKGROUND LANES */
+.lane {
+  position: absolute;
+  width: 33.33%;
+  height: 100%;
+  top: 0;
+  animation: bgMove 2s linear infinite;
+}
+
+.lane1 { left: 0; background: linear-gradient(#0ff, #004); }
+.lane2 { left: 33.33%; background: linear-gradient(#f0f, #400); }
+.lane3 { left: 66.66%; background: linear-gradient(#ff0, #440); }
+
+@keyframes bgMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 400px; }
+}
+
+/* CHARACTER */
+#player {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 90px;
+}
+
+/* BODY PARTS */
+.head {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border-radius: 50%;
+  margin: auto;
+}
+
+.body {
+  width: 20px;
+  height: 30px;
+  background: cyan;
+  margin: auto;
+}
+
+.legs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.leg {
+  width: 10px;
+  height: 25px;
+  background: magenta;
+  animation: run 0.3s infinite alternate;
+}
+
+@keyframes run {
+  from { transform: rotate(20deg); }
+  to { transform: rotate(-20deg); }
+}
+
+/* SCORE */
+#score {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #0ff;
+  font-size: 32px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #0ff;
+}
+</style>
+</head>
+
+<body>
+<div id="game">
+
+  <div class="lane lane1"></div>
+  <div class="lane lane2"></div>
+  <div class="lane lane3"></div>
+
+  <div id="player">
+    <div class="head"></div>
+    <div class="body"></div>
+    <div class="legs">
+      <div class="leg"></div>
+      <div class="leg"></div>
+    </div>
+  </div>
+
+  <div id="score">Score: 0</div>
+</div>
+
+<script>
+let score = 0;
+let player = document.getElementById("player");
+let scoreEl = document.getElementById("score");
+
+let lanes = [20, 50, 80]; // left positions %
+let currentLane = 1;
+
+function updateLane() {
+  player.style.left = lanes[currentLane] + "%";
+}
+
+// SCORE LOOP
+setInterval(() => {
+  score++;
+  scoreEl.innerText = "Score: " + score;
+}, 100);
+
+// KEYBOARD
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" && currentLane > 0) currentLane--;
+  if (e.key === "ArrowRight" && currentLane < 2) currentLane++;
+  updateLane();
+});
+
+// MOBILE TOUCH
+document.addEventListener("touchstart", e => {
+  let x = e.touches[0].clientX;
+  if (x < window.innerWidth / 2 && currentLane > 0) currentLane--;
+  else if (x > window.innerWidth / 2 && currentLane < 2) currentLane++;
+  updateLane();
+});
+</script>
+</body>
+</html>
